@@ -36,7 +36,7 @@ class JwtServiceTest {
         Jwt jwt = decoderWith(key).decode(token);
 
         assertThat(jwt.getSubject()).isEqualTo("alice");
-        assertThat(jwt.getIssuer().toString()).isEqualTo(JwtService.ISSUER);
+        assertThat(jwt.getClaimAsString("iss")).isEqualTo(JwtService.ISSUER);
         assertThat(jwt.getClaimAsStringList("roles")).containsExactly("USER");
         assertThat(Duration.between(jwt.getIssuedAt(), jwt.getExpiresAt())).isEqualTo(Duration.ofMinutes(60));
     }

@@ -16,8 +16,8 @@ final class ImageSignature {
         }
         return switch (contentType) {
             case "image/jpeg" -> startsWith(header, (byte) 0xFF, (byte) 0xD8, (byte) 0xFF);
-            case "image/png" -> startsWith(header, (byte) 0x89, 'P', 'N', 'G');
-            case "image/gif" -> startsWith(header, 'G', 'I', 'F', '8');
+            case "image/png" -> startsWith(header, (byte) 0x89, (byte) 'P', (byte) 'N', (byte) 'G');
+            case "image/gif" -> startsWith(header, (byte) 'G', (byte) 'I', (byte) 'F', (byte) '8');
             case "image/webp" -> header.length >= 12
                     && "RIFF".equals(new String(Arrays.copyOfRange(header, 0, 4), StandardCharsets.US_ASCII))
                     && "WEBP".equals(new String(Arrays.copyOfRange(header, 8, 12), StandardCharsets.US_ASCII));
