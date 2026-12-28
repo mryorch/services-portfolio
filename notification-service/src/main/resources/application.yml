@@ -1,0 +1,18 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: notification-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+customer-service:
+  url: ${CUSTOMER_SERVICE_URL:http://localhost:8081}
+notifications:
+  ttl-seconds: 604800   # las notificaciones caducan a los 7 días
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

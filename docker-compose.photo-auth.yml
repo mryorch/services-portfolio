@@ -1,0 +1,22 @@
+services:
+  localstack:
+    image: localstack/localstack:3
+    environment:
+      SERVICES: s3
+    ports: ["4566:4566"]
+
+  auth-service:
+    build: ./auth-service
+    ports: ["8084:8084"]
+    environment:
+      JWT_SECRET: local-dev-secret-0123456789-0123456789-abcdef
+
+  photo-service:
+    build: ./photo-service
+    ports: ["8083:8083"]
+    environment:
+      JWT_SECRET: local-dev-secret-0123456789-0123456789-abcdef
+      S3_ENDPOINT: http://localstack:4566
+      PHOTOS_BUCKET: photos-bucket
+      AWS_REGION: eu-west-1
+    depends_on: [localstack]

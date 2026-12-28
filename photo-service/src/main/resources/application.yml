@@ -1,0 +1,32 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: photo-service
+  datasource:
+    url: jdbc:h2:mem:photodb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+security:
+  jwt:
+    # Debe ser el mismo secreto que usa auth-service para firmar los tokens
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+photos:
+  bucket: ${PHOTOS_BUCKET:photos-bucket}
+  region: ${AWS_REGION:eu-west-1}
+  endpoint: ${S3_ENDPOINT:}          # vacío = AWS real; con valor (p. ej. LocalStack) = endpoint personalizado
+  presign-expiry: 15m
+  max-size-bytes: 10485760
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
